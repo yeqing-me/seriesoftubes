@@ -605,3 +605,5 @@ const CITY_NUDGE={
 };
 for(const c of CITIES){const q=CITY_LL[c.id];if(q){c.lon=q[0];c.lat=q[1];const pt=proj(q[0],q[1]),n=CITY_NUDGE[c.id]||[0,0];c.x=pt[0]+n[0];c.y=pt[1]+n[1];}}
 const CITY=Object.fromEntries(CITIES.map(c=>[c.id,c])),CIDX=Object.fromEntries(CITIES.map((c,i)=>[c.id,i]));
+// Display name: Chinese uses its official city-name map; other languages keep the map's English names.
+const cityName=c=>LANG==='zh'&&CITY_NAME_ZH[c]||CITY[c].name;

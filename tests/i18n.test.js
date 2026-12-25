@@ -69,6 +69,7 @@ test('the game starts in English unless the player or the browser asks for anoth
   assert.equal(load({ navigatorLanguage: 'de-CH' }).ev('SOT_LANG'), 'de', 'a Swiss German browser asks for German');
   assert.equal(load({ navigatorLanguage: 'ja-JP' }).ev('SOT_LANG'), 'ja', 'a Japanese browser asks for Japanese');
   assert.equal(load({ navigatorLanguage: 'ko-KR' }).ev('SOT_LANG'), 'ko', 'a Korean browser asks for Korean');
+  assert.equal(load({ navigatorLanguage: 'zh-CN' }).ev('SOT_LANG'), 'zh', 'a Chinese browser asks for Chinese');
   const it = load({ lang: 'it' });
   assert.equal(it.ev('LANG'), 'it');
   assert.equal(it.ev('document.documentElement.lang'), 'it');
@@ -128,7 +129,7 @@ test('a scenario started in English shows its Italian name after switching', () 
 // The whole tour in English and Italian (plural forms): what it finds, a raw label, NaN, a throw, comes from the code, the
 // same in every language, and the dictionaries themselves are checked by tests/gameplay-rules.test.js (C3). The other
 // languages check their own few labels.
-for (const lang of ['en', 'it', 'pt', 'fr', 'es', 'de', 'ja', 'ko']) {
+for (const lang of ['en', 'it', 'pt', 'fr', 'es', 'de', 'ja', 'ko', 'zh']) {
   const full = lang === 'en' || lang === 'it';
   test(full ? `${lang}: every screen, failure and event renders without errors or unfilled placeholders` : `${lang}: How to play and the top bar in ${lang}`, () => {
     const { ev, errors } = load(lang === 'en' ? {} : { lang });
@@ -165,6 +166,16 @@ for (const lang of ['en', 'it', 'pt', 'fr', 'es', 'de', 'ja', 'ko']) {
       // the glossary: peering in katakana / hangul, acronyms and pun names stay as they are
       assert.equal(ev("tr('common.peering')"), lang === 'ja' ? 'ピアリング' : '피어링');
       assert.equal(ev("tr('common.dark_fiber')"), lang === 'ja' ? 'ダークファイバー' : '다크 파이버');
+    }
+    if (lang === 'zh') {
+      // How to play is in Simplified Chinese, and Cash · Bank fits the phone's top bar
+      assert.match(ev("document.getElementById('modalCard').textContent"), /怎么玩/);
+      assert.equal(ev("document.querySelector('#hud [data-act=bank] .lbl').textContent"), '现金 · 银行');
+      assert.equal(ev('document.documentElement.lang'), 'zh');
+      // acronyms stay Latin; networking terms use established Chinese
+      assert.equal(ev("tr('common.peering')"), '对等互联');
+      assert.equal(ev("tr('common.dark_fiber')"), '暗光纤');
+      assert.equal(ev("tr('common.cdn_content')"), 'CDN / 内容');
     }
     if (!full) { assert.deepEqual(errors, []); return; }
     const { thrown, leaks, panels, dashSvg, stale } = tour(ev);

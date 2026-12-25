@@ -18,6 +18,9 @@ html:lang(ja){--display:'Baloo 2','Hiragino Sans','Hiragino Kaku Gothic ProN','Y
 html:lang(ja) #tabbar button{font-feature-settings:"palt";letter-spacing:-.03em;white-space:nowrap}
 html:lang(ko){--display:'Baloo 2','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
   --body:'Nunito','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+/* Chinese uses system fonts too: PingFang on Apple, YaHei on Windows, Noto/Source Han on Linux and Android. */
+html:lang(zh){--display:'Baloo 2','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Source Han Sans SC',system-ui,sans-serif;
+  --body:'Nunito','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Source Han Sans SC',system-ui,sans-serif;line-break:strict;overflow-wrap:break-word}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0}

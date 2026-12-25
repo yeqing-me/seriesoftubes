@@ -477,7 +477,7 @@ test('pages: the shipped page and dictionaries, with labels shrunk to ids, still
   const { load } = require('./harness');
   const file = path.join(OUT, 'index.html'), dir = path.join(OUT, 'i18n');
   assert.doesNotMatch(read('index.html'), /tr\('pnis\.delivery/, 'labels are shrunk in the shipped page');
-  for (const [lang, word] of [['en', 'Customers'], ['it', 'Clienti'], ['fr', null]]) {
+  for (const [lang, word] of [['en', 'Customers'], ['it', 'Clienti'], ['fr', null], ['zh', '客户']]) {
     const { ev, errors } = load(lang === 'en' ? { file } : { file, lang, dir });
     assert.equal(ev('typeof TUBES'), 'undefined', `${lang}: no agent facade`);
     ev("ACT.start({});S.cash=1e8;ACT.launchBB({city:'fra'});for(let i=0;i<40;i++)dayTick();ACT.leftTab({t:'noc'});renderAll()");

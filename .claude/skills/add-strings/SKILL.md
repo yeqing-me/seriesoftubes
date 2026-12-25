@@ -6,9 +6,9 @@ description: Add or change player-facing text in Series of Tubes: labels in the 
 # Adding or changing player-facing text
 
 Text is keyed by **label** ([docs/adr/0003-translations-by-label.md](../../../docs/adr/0003-translations-by-label.md)).
-The code says `tr('pnis.delivery_2_to_6_weeks')`; the English is in `src/i18n/en.js`; Italian, Portuguese
-and French are `site/i18n/it.js`, `pt.js`, `fr.js`. Every label the code uses needs English, and every
-language needs every label.
+The code says `tr('pnis.delivery_2_to_6_weeks')`; the English is in `src/i18n/en.js`; translations
+are `site/i18n/<lang>.js`. Every label the code uses needs English, and every language needs every
+label.
 
 ## In the code
 
@@ -93,6 +93,18 @@ engineers say them (피어링, 트랜짓, 다크 파이버, 백본, 라우터, �
 광섬유. Acronyms and pun names stay in Latin letters. "Eyeballs" are 개인 사용자, "/mo" is "/월", "{n}d" is "{n}일",
 months are 1월…12월. Avoid 당신. Peering policies are 개방형 / 선별형 / 폐쇄형 / 제한형 / 유료형. A name before a particle
 can end in a vowel or not, so prefer forms that work for both (이(가), 씨:, 의).
+
+## Chinese style
+
+Simplified Chinese, friendly informal 你. Keep the game's acronyms and abbreviations in Latin letters
+(CDN, IDC, VPN, POP, IX, PNI, LAG, BGP, DDoS, RPKI, NOC), and do not over-translate technical terms:
+peering is 对等互联, transit is 转接, dark fiber is 暗光纤, wave is 波道, eyeballs are 个人用户,
+home broadband is 家庭宽带. Puns and network, exchange, cable and data-center names stay in Latin
+letters; translate the joke around them. City names use authoritative Simplified Chinese names from
+Wikipedia/Wikidata, and obscure places keep their official local name rather than an invented
+transliteration. `/mo` is `/月`, `{n}d` is `{n} 天`,
+months are 1月…12月, quotes are “…” and parentheses are （）. Peering policies are 开放 / 选择性 / 封闭 /
+限制性 / 付费.
 
 ## Japanese and Korean: fitting and safety
 

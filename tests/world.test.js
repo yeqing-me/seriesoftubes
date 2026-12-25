@@ -25,6 +25,19 @@ test('picking any city starts the network there, and the line under the drawer f
   assert.ok(ev("NETS.some(n=>sellsAt(n,'akl'))"), 'with transit to buy');
   assert.deepEqual(errors, []);
 });
+
+test('the home city drawer uses the Chinese city names in Chinese', () => {
+  const { ev, errors } = load({ lang: 'zh' });
+  ev("ACT.titleStep({s:'co'})");
+  assert.equal(ev("document.querySelector('#homeSel option[value=fra]').textContent"), '法兰克福');
+  assert.equal(ev("document.querySelector('#homeSel option[value=nyc]').textContent"), '纽约');
+  assert.equal(ev("document.querySelector('#homeSel option[value=lis]').textContent"), '里斯本');
+  choose(ev, 'lis');
+  assert.equal(ev("document.getElementById('homeWhat').textContent"), '里斯本 · ' + ev("REG[CITY.lis.reg]"));
+  ev("ACT.titleStep({s:'lvl'})");
+  assert.ok(ev("document.getElementById('tSum').textContent").endsWith('· 里斯本'));
+  assert.deepEqual(errors, []);
+});
 })();
 
 // ─── au-north ──────────────────────────────────────────────────────────────────────────────────────────────────────

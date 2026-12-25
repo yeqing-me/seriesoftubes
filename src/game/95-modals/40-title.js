@@ -5,15 +5,15 @@ const homeOk=c=>own(CITY,c)&&!CITY[c].off&&!CITY[c].cn&&!homeIsle(c)&&NETS.some(
 const homeIsle=c=>UI.mode!=='sandbox'&&UI.mods.includes('lifeline')&&!!isleOf(c,UI.mods);
 // The drawer follows the challenges: a home they rule out goes back to Frankfurt, and the line under the drawer says why.
 function homeRefresh(){const c=UI.startCity,moved=own(CITY,c)&&homeIsle(c);if(moved)UI.startCity='fra';const s=$('homeSel');if(s)s.outerHTML=homePick();
-  const why=moved?`<b>${esc(tr('title.home_isle',{city:CITY[c].name}))}</b> `:'',w=$('homeWhat'),t=$('tSum');if(w)w.innerHTML=why+homeWhat();if(t&&moved)t.innerHTML=why+tSum();}
+  const why=moved?`<b>${esc(tr('title.home_isle',{city:cityName(c)}))}</b> `:'',w=$('homeWhat'),t=$('tSum');if(w)w.innerHTML=why+homeWhat();if(t&&moved)t.innerHTML=why+tSum();}
 const START5=['fra','nyc','sin','sao','syd'];
 // One drawer for the home city: the five suggested homes first, then every city with transit by continent.
 const START_D=()=>({fra:tr('title.crossroads_of_europe_de_kicks_ix'),nyc:tr('title.huge_eyeball_market_pricey'),sin:tr('title.asia_hub_great_peering_far_from'),sao:tr('title.big_hungry_market_few_providers'),syd:tr('title.hard_mode_pricey_everything')});
-function homePick(){const cs=Object.keys(CITY).filter(c=>homeOk(c)&&!START5.includes(c)),cur=UI.startCity,opt=c=>`<option value="${c}"${c===cur?' selected':''}>${esc(CITY[c].name)}</option>`;
+function homePick(){const cs=Object.keys(CITY).filter(c=>homeOk(c)&&!START5.includes(c)),cur=UI.startCity,opt=c=>`<option value="${c}"${c===cur?' selected':''}>${esc(cityName(c))}</option>`;
   return `<select class="pick homepick" id="homeSel" data-chg="pickHome" aria-labelledby="homeLbl"><optgroup label="${esc(tr('title.suggested'))}">${START5.map(opt).join('')}</optgroup>${Object.keys(REG).map(r=>{const g=cs.filter(c=>CITY[c].reg===r).sort((a,b)=>CITY[a].name.localeCompare(CITY[b].name));
     return g.length?`<optgroup label="${esc(REG[r])}">${g.map(opt).join('')}</optgroup>`:'';}).join('')}</select>`;}
 // The line under the drawer: what the suggested home is like, or which continent another city is on.
-const homeWhat=()=>START5.includes(UI.startCity)?esc(START_D()[UI.startCity]):`${esc(CITY[UI.startCity].name)} · ${esc(REG[CITY[UI.startCity].reg])}`;
+const homeWhat=()=>START5.includes(UI.startCity)?esc(START_D()[UI.startCity]):`${esc(cityName(UI.startCity))} · ${esc(REG[CITY[UI.startCity].reg])}`;
 /* Your own AS number (#135): any public 16- or 32-bit ASN, but not AS 0, AS_TRANS, the documentation and private ranges, or
    one a network on the map already uses. Left empty, the game picks one from the private-looking 200000s as before. */
 const asnOk=a=>Number.isInteger(a)&&a>=1&&a<=4294967294&&a!==23456&&!(a>=64496&&a<=131071)&&!(a>=4200000000)&&!NETS.some(n=>n.asn===a);
@@ -76,7 +76,7 @@ function tCoHtml(){return `<div class="tstep">${tBack('home')}<h2>${tr('speciali
   return `<button class="chopt tco${on?' on':''}" role="radio" aria-checked="${on}" data-co="${k}" data-act="titleCo" data-args='{"k":"${k}"}'><span class="chi" aria-hidden="true">${C.i}</span><span class="cht"><b>${tr(C.n)}</b><span>${tr(CO_D[k])}</span></span></button>`;}).join('')}</div>
   <label class="f" id="homeLbl" for="homeSel">${tr('title.pick_your_home_city')}</label>${homePick()}<p class="note" id="homeWhat">${homeWhat()}</p>
   <div class="btns cta tgo">${btn(tr('title.next_how_real'),'titleStep',{s:'lvl'},'pink big')}</div></div>`;}
-const tSum=()=>`${CHARTERS[UI.tco].i} ${tr(CHARTERS[UI.tco].n)} · ${esc(CITY[UI.startCity].name)}`;
+const tSum=()=>`${CHARTERS[UI.tco].i} ${tr(CHARTERS[UI.tco].n)} · ${esc(cityName(UI.startCity))}`;
 /* Step 3: one list, Relaxed to Extreme and Custom. A level's card says one line and, picked, what it is made of as chips
    (its pace, then its challenges). Custom shows the challenge switches, filled in from the level picked before it. */
 const tChip=t=>`<em>${esc(t)}</em>`,tPace=l=>PRESETS[DIFF[l].p].i+' '+PRESETS[DIFF[l].p].n;

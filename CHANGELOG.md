@@ -13,6 +13,8 @@ All notable changes to this project are documented here. The project follows
 - In the Wholesale challenge, networks remember how you treat them. They ask to peer by themselves, sellers cut their prices where you win their customers, and a big network you send far more traffic than it sends back may de-peer you after a month's notice (#636).
 - In the Wholesale challenge, Tier 1 is something you hold: for 30 days nearly all your traffic has to flow without transit, and the NOC intern can get you there city by city. While you hold it, ministries and banks offer contracts only a Tier 1 can sign (#636).
 - The level card now says that levels count peak IP traffic. Circuits, waves and fiber you sell don't add to it, and the card tells you so once you sell them (#635).
+- Series of Tubes now speaks Chinese. The game follows your browser's language the first time, and you can switch under Settings or on the title screen. Acronyms like CDN, POP and PNI and the networks' pun names stay as they are, the way they appear everywhere else in the game.
+- Chinese players pick their home city from Chinese city names, using their official names.
 
 ## [5.19.0] — 2026-12-24
 
